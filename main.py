@@ -15,6 +15,9 @@ ENTRY = (
 )
 
 
+ENTRY_FILE = Path(__file__).resolve().parent / "entry.txt"
+
+
 def load_entry() -> str:
     """Return the entry text.
 
@@ -22,10 +25,10 @@ def load_entry() -> str:
     available, so the printed line always matches the entry
     file. Falls back to the ``ENTRY`` constant otherwise.
     """
-    entry_file = Path(__file__).resolve().parent / "entry.txt"
+    entry_file = ENTRY_FILE
     try:
         text = entry_file.read_text(encoding="utf-8").strip()
-    except OSError:
+    except (OSError, UnicodeDecodeError):
         return ENTRY
     return text or ENTRY
 
